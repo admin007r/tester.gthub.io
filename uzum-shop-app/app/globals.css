@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+	--color-brand: #0c6b3e;
+	--color-brand-light: #138a52;
+	--color-brand-dark: #084f2d;
+}
+
+body {
+	@apply bg-white text-gray-900 antialiased;
+}
+
+.container {
+	@apply mx-auto max-w-6xl px-4;
+}

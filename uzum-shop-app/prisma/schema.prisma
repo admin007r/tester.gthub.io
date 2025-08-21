@@ -1,0 +1,53 @@
+generator client {
+	provider = "prisma-client-js"
+}
+
+datasource db {
+	provider = "sqlite"
+	url      = env("DATABASE_URL")
+}
+
+model Product {
+	id          String   @id @default(cuid())
+	name        String
+	description String?
+	price       Int      // stored in tiyin (so'm * 100)
+	imageUrl    String?
+	inStock     Int      @default(0)
+	createdAt   DateTime @default(now())
+	updatedAt   DateTime @updatedAt
+	OrderItem   OrderItem[]
+}
+
+model Order {
+	id          String   @id @default(cuid())
+	status      String   @default("PENDING")
+	totalAmount Int
+	createdAt   DateTime @default(now())
+	updatedAt   DateTime @updatedAt
+	items       OrderItem[]
+	payment     Payment?
+}
+
+model OrderItem {
+	id        String  @id @default(cuid())
+	orderId   String
+	productId String
+	quantity  Int     @default(1)
+	price     Int
+
+	order   Order   @relation(fields: [orderId], references: [id])
+	product Product @relation(fields: [productId], references: [id])
+}
+
+model Payment {
+	id          String   @id @default(cuid())
+	orderId     String   @unique
+	provider    String
+	status      String   @default("PENDING")
+	amount      Int
+	externalId  String?
+	createdAt   DateTime @default(now())
+	updatedAt   DateTime @updatedAt
+	order       Order    @relation(fields: [orderId], references: [id])
+}
